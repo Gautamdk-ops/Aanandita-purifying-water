@@ -1,0 +1,7 @@
+# Aandita — Water Delivery Buxar
+# Update the Sitemap URL to match your deployed domain
+
+User-agent: *
+Allow: /
+
+Sitemap: https://aandita.in/sitemap.xml
