@@ -1,12 +1,12 @@
 /* ============================================================
-   AANDITA — Shared JavaScript
+   AANANDITA — Shared JavaScript
    Edit the CONFIG object below to update prices, phone number,
    plan details, and service area across the entire site.
    ============================================================ */
 
 // ── CONFIG — Single source of truth for business details ─────
 const CONFIG = {
-  businessName: "Aandita",
+  businessName: "Aanandita",
   tagline: "Pure Water, Every Morning",
   whatsappNumber: "918294633395",       // no + prefix for wa.me links
   phoneDisplay: "+91 82946 33395",      // human-readable display
@@ -88,9 +88,9 @@ const CONFIG = {
     },
   },
 
-  /* ── Bulk Bottle Order Settings (edit prices/pack sizes) ── */
+  /* ── Bulk Bottle Order Settings (edit prices/case sizes) ── */
   bulkOrder: {
-    minPacks: 2, // Minimum total packs required per bulk order
+    minPacks: 2, // Minimum total cases required per bulk order
     sizes: {
       "2000ml": {
         label: "2000 ml",
@@ -114,7 +114,7 @@ const CONFIG = {
         label: "500 ml",
         subtitle: "Half Litre Bottle",
         volumeL: 0.5,
-        bottlesPerPack: 20,
+        bottlesPerPack: 24,
         pricePerPack: null, // Set a number (e.g. 170) to display live ₹ pricing
         badge: "Most Popular",
         idealFor: "Weddings, parties, seminars & retail shops",
@@ -267,7 +267,7 @@ function initSmoothScroll() {
 function initFloatingWA() {
   const fab = document.getElementById("wa-fab");
   if (!fab) return;
-  fab.href = waLink("Hi! I'm interested in Aandita's water delivery service. Please share details.");
+  fab.href = waLink("Hi! I'm interested in Aanandita's water delivery service. Please share details.");
 }
 
 /* ============================================================
@@ -326,7 +326,7 @@ function initSubscriptionForm() {
     errBox.classList.add("hidden");
 
     const msg =
-      `Hello! I want to subscribe to Aandita water delivery.\n\n` +
+      `Hello! I want to subscribe to Aanandita water delivery.\n\n` +
       `👤 Name: ${name}\n` +
       `📞 Phone: ${phone}\n` +
       `📍 Address: ${address}\n` +
@@ -373,7 +373,7 @@ function initContactForm() {
     errBox.classList.add("hidden");
 
     const msg =
-      `Hello! I need help with my Aandita water delivery.\n\n` +
+      `Hello! I need help with my Aanandita water delivery.\n\n` +
       `👤 Name: ${name}\n` +
       `📞 Phone: ${phone}\n` +
       `📌 Issue: ${issue}\n` +
@@ -392,7 +392,7 @@ function initOrderButtons() {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       const msg =
-        `Hi! I'd like to order a ${CONFIG.jarSize} filtered water jar from Aandita.\n` +
+        `Hi! I'd like to order a ${CONFIG.jarSize} filtered water jar from Aanandita.\n` +
         `Please confirm availability and delivery time.`;
       window.open(waLink(msg), "_blank");
     });
@@ -411,7 +411,7 @@ function initPlanButtons() {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       const msg =
-        `Hi! I'm interested in the *${plan.name}* plan for Aandita water delivery.\n\n` +
+        `Hi! I'm interested in the *${plan.name}* plan for Aanandita water delivery.\n\n` +
         `📋 Plan: ${plan.name} (${plan.duration})\n` +
         `💰 Price: ${CONFIG.currency}${plan.price}\n` +
         `🧴 Jars per day: ${plan.jarsPerDay}\n\n` +
@@ -498,11 +498,11 @@ function initBulkOrderPage() {
             spec.pricePerPack != null
               ? ` · ${CONFIG.currency}${(packs * spec.pricePerPack).toLocaleString("en-IN")}`
               : "";
-          cardMeta.textContent = `${packs} ${packs === 1 ? "pack" : "packs"} = ${bottles.toLocaleString("en-IN")} bottles (${formatLitres(litres)} L)${priceSuffix}`;
+          cardMeta.textContent = `${packs} ${packs === 1 ? "case" : "cases"} = ${bottles.toLocaleString("en-IN")} bottles (${formatLitres(litres)} L)${priceSuffix}`;
           cardMeta.classList.remove("text-gray-400");
           cardMeta.classList.add("text-brand-600", "font-semibold");
         } else {
-          cardMeta.textContent = `1 pack = ${spec.bottlesPerPack} bottles (${formatLitres(spec.bottlesPerPack * spec.volumeL)} L)`;
+          cardMeta.textContent = `1 case = ${spec.bottlesPerPack} bottles (${formatLitres(spec.bottlesPerPack * spec.volumeL)} L)`;
           cardMeta.classList.add("text-gray-400");
           cardMeta.classList.remove("text-brand-600", "font-semibold");
         }
@@ -548,7 +548,7 @@ function initBulkOrderPage() {
                 <span class="font-semibold text-gray-900">${spec.label}</span>
                 <span class="text-gray-500"> · ${bottles.toLocaleString("en-IN")} bottles (${formatLitres(litres)} L)</span>
               </div>
-              <span class="font-bold text-brand-700 whitespace-nowrap">${packs} ${packs === 1 ? "pack" : "packs"}</span>
+              <span class="font-bold text-brand-700 whitespace-nowrap">${packs} ${packs === 1 ? "case" : "cases"}</span>
             </div>`
           )
           .join("");
@@ -569,11 +569,11 @@ function initBulkOrderPage() {
 
     if (minBadge) {
       if (totalPacks >= minPacks) {
-        minBadge.textContent = `Minimum met (${totalPacks} packs selected)`;
+        minBadge.textContent = `Minimum met (${totalPacks} cases selected)`;
         minBadge.className = "text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-2.5 py-1 rounded-full";
       } else {
         const remaining = minPacks - totalPacks;
-        minBadge.textContent = `Add ${remaining} more ${remaining === 1 ? "pack" : "packs"} (min. ${minPacks})`;
+        minBadge.textContent = `Add ${remaining} more ${remaining === 1 ? "case" : "cases"} (min. ${minPacks})`;
         minBadge.className = "text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full";
       }
     }
@@ -636,7 +636,7 @@ function initBulkOrderPage() {
 
     const errors = [];
     if (totalPacks < minPacks)
-      errors.push(`Bulk orders require a minimum of ${minPacks} packs (currently ${totalPacks}).`);
+      errors.push(`Bulk orders require a minimum of ${minPacks} cases (currently ${totalPacks}).`);
     if (!name) errors.push("Name or organization is required.");
     if (!phone || !/^[6-9]\d{9}$/.test(phone))
       errors.push("Valid 10-digit phone number is required.");
@@ -656,7 +656,7 @@ function initBulkOrderPage() {
     const itemLines = selectedItems
       .map(
         ({ spec, packs, bottles, litres }) =>
-          `• ${spec.label}: ${packs} ${packs === 1 ? "pack" : "packs"} (${bottles.toLocaleString("en-IN")} bottles / ${formatLitres(litres)} L)`
+          `• ${spec.label}: ${packs} ${packs === 1 ? "case" : "cases"} (${bottles.toLocaleString("en-IN")} bottles / ${formatLitres(litres)} L)`
       )
       .join("\n");
 
@@ -665,9 +665,9 @@ function initBulkOrderPage() {
       : `💰 Pricing: Please share bulk quote\n`;
 
     const msg =
-      `Hello! I'd like to place a *BULK WATER BOTTLE ORDER* with Aandita.\n\n` +
+      `Hello! I'd like to place a *BULK WATER BOTTLE ORDER* with Aanandita.\n\n` +
       `📦 *Order Breakdown:*\n${itemLines}\n` +
-      `📊 Total: ${totalPacks} packs · ${totalBottles.toLocaleString("en-IN")} bottles · ${formatLitres(totalLitres)} L\n` +
+      `📊 Total: ${totalPacks} cases · ${totalBottles.toLocaleString("en-IN")} bottles · ${formatLitres(totalLitres)} L\n` +
       priceLine +
       `\n👤 Name / Org: ${name}\n` +
       `📞 Phone: ${phone}\n` +
