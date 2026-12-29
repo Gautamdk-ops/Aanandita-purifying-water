@@ -11,6 +11,8 @@ const CONFIG = {
   whatsappNumber: "918294633395",       // no + prefix for wa.me links
   phoneDisplay: "+91 82946 33395",      // human-readable display
   phoneLink: "tel:+918294633395",
+  callOnlyPhoneDisplay: "+91 81026 29523", // calls only (no WhatsApp)
+  callOnlyPhoneLink: "tel:+918102629523",
   pricePerJar: 50,                      // ₹ per 20L jar
   currency: "₹",
   jarSize: "20L",
